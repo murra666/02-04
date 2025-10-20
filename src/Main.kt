@@ -1,0 +1,54 @@
+fun main() {
+    println("=== КАЛЬКУЛЯТОР ===")
+    println("Введите выражение в формате: ЧИСЛО1 ЧИСЛО2 ОПЕРАЦИЯ")
+    println("Доступные операции: + - * /")
+
+    while (true) {
+        print("Введите выражение (или 'exit' для выхода): ")
+        val input = readLine()
+
+        if (input == "exit") {
+            println("Программа завершена.")
+            break
+        }
+
+        if (input.isNullOrBlank()) {
+            println("Ошибка: Пустой ввод")
+            continue
+        }
+
+        try {
+            val result = calculateExpression(input)
+            println("Результат: $result")
+        } catch (e: Exception) {
+            println("Ошибка: ${e.message}")
+        }
+
+        println() // Пустая строка для разделения
+    }
+}
+
+fun calculateExpression(input: String): Double {
+    val parts = input.trim().split(" ")
+
+    if (parts.size != 3) {
+        throw IllegalArgumentException("Неверный формат. Используйте: ЧИСЛО1 ЧИСЛО2 ОПЕРАЦИЯ")
+    }
+
+    val number1 = parts[0].toDouble()
+    val number2 = parts[1].toDouble()
+    val operation = parts[2]
+
+    return when (operation) {
+        "+" -> number1 + number2
+        "-" -> number1 - number2
+        "*" -> number1 * number2
+        "/" -> {
+            if (number2 == 0.0) {
+                throw ArithmeticException("Деление на ноль невозможно")
+            }
+            number1 / number2
+        }
+        else -> throw IllegalArgumentException("Неизвестная операция: $operation. Используйте: + - * /")
+    }
+}
